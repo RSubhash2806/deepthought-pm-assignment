@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Portfolio Redesign — DeepThought PM Internship</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --surface: #141720;
+  --surface2: #1b1f2a;
+  --border: rgba(255,255,255,0.08);
+  --border-strong: rgba(255,255,255,0.14);
+  --accent: #00c896;
+  --accent2: #4d7cff;
+  --warn: #f5a623;
+  --danger: #ff4d6a;
+  --text: #e8e9ec;
+  --text2: #9ba1b0;
+  --text3: #5e6475;
+  --mono: 'DM Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'DM Sans', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 2rem; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(13,15,20,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 2rem;
+  display: flex; align-items: center; gap: 2rem;
+  flex-wrap: wrap;
+}
+.nav-logo { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
+.nav-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.nav-links a { font-size: 12px; color: var(--text3); text-decoration: none; font-family: var(--mono); letter-spacing: 0.05em; transition: color 0.2s; }
+.nav-links a:hover { color: var(--text); }
+
+/* HERO */
+.hero {
+  padding: 6rem 2rem 4rem;
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 40% at 20% 60%, rgba(0,200,150,0.04) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 60% at 80% 30%, rgba(77,124,255,0.04) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-label { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.5rem; }
+.hero h1 { font-family: var(--serif); font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 700; line-height: 1.15; margin-bottom: 1.5rem; }
+.hero h1 span { color: var(--accent); }
+.hero-meta { display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 2rem; }
+.hero-meta-item { font-family: var(--mono); font-size: 11px; color: var(--text3); letter-spacing: 0.08em; }
+.hero-meta-item strong { color: var(--text2); font-weight: 500; }
+
+/* SECTIONS */
+.section {
+  padding: 5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.section:last-child { border-bottom: none; }
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.section h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 500;
+  margin-bottom: 2rem;
+  line-height: 1.25;
+}
+.section h3 {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--text2);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 2.5rem 0 1rem;
+  font-family: var(--mono);
+}
+p { color: var(--text2); margin-bottom: 1rem; }
+p strong { color: var(--text); font-weight: 500; }
+
+/* CARDS */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.5rem 0; }
+.card-sm { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
+.card-accent { border-color: rgba(0,200,150,0.25); background: rgba(0,200,150,0.03); }
+
+/* TABLE */
+.table-wrap { overflow-x: auto; margin: 1.5rem 0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border-strong); }
+td { padding: 0.75rem 1rem; color: var(--text2); border-bottom: 1px solid var(--border); vertical-align: top; }
+td:first-child { color: var(--text); font-weight: 500; }
+tr:last-child td { border-bottom: none; }
+
+/* BADGES */
+.badge { display: inline-block; font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 3px 8px; border-radius: 4px; }
+.badge-green { background: rgba(0,200,150,0.12); color: var(--accent); }
+.badge-blue { background: rgba(77,124,255,0.12); color: #7a9fff; }
+.badge-warn { background: rgba(245,166,35,0.12); color: var(--warn); }
+.badge-danger { background: rgba(255,77,106,0.12); color: var(--danger); }
+.badge-muted { background: rgba(255,255,255,0.06); color: var(--text3); }
+
+/* WIREFRAME */
+.wireframe {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text2);
+  overflow-x: auto;
+  white-space: pre;
+}
+.wireframe .wf-section { color: var(--text3); }
+.wireframe .wf-label { color: var(--accent); }
+.wireframe .wf-data { color: var(--text); }
+
+/* SPEC BLOCKS */
+.spec-block {
+  background: var(--surface);
+  border-left: 2px solid var(--accent);
+  padding: 1.25rem 1.5rem;
+  margin: 1rem 0;
+  border-radius: 0 8px 8px 0;
+}
+.spec-block h4 { font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 0.75rem; font-family: var(--mono); letter-spacing: 0.06em; text-transform: uppercase; }
+.spec-block ul { list-style: none; }
+.spec-block ul li { color: var(--text2); font-size: 14px; padding: 0.2rem 0; }
+.spec-block ul li::before { content: '—'; color: var(--text3); margin-right: 0.5rem; }
+
+/* PORTFOLIO PREVIEW */
+.portfolio-preview {
+  background: var(--surface2);
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  overflow: hidden;
+  margin: 2rem 0;
+}
+.pp-header {
+  padding: 1.5rem 2rem 1rem;
+  border-bottom: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem;
+}
+.pp-uid { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+.pp-name { font-size: 22px; font-weight: 500; font-family: var(--serif); }
+.pp-role { font-size: 13px; color: var(--text2); margin-top: 2px; }
+.pp-hero {
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(0,200,150,0.05) 0%, transparent 60%);
+  border-bottom: 1px solid var(--border);
+}
+.pp-signal { font-family: var(--serif); font-size: 20px; font-weight: 400; line-height: 1.4; margin-bottom: 1.5rem; }
+.pp-signal em { color: var(--accent); font-style: normal; font-weight: 500; }
+.pp-score-row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.pp-score-item { }
+.pp-score-num { font-family: var(--mono); font-size: 26px; font-weight: 500; color: var(--text); line-height: 1; }
+.pp-score-label { font-size: 11px; color: var(--text3); font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 4px; }
+.pp-pace { display: inline-flex; align-items: center; gap: 6px; background: rgba(0,200,150,0.1); border: 1px solid rgba(0,200,150,0.2); border-radius: 20px; padding: 4px 12px; font-family: var(--mono); font-size: 11px; color: var(--accent); }
+.pp-section {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid var(--border);
+}
+.pp-section:last-child { border-bottom: none; }
+.pp-section-label { font-family: var(--mono); font-size: 10px; color: var(--text3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.pp-narrative { font-size: 14px; color: var(--text); line-height: 1.7; margin-bottom: 1.25rem; }
+.pp-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 0.75rem; }
+.pp-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 12px;
+  font-size: 12px; color: var(--text2); font-family: var(--mono);
+}
+.pp-chip span { font-weight: 500; color: var(--text); }
+.pp-bar-row { margin-bottom: 10px; }
+.pp-bar-label { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 4px; }
+.pp-bar-label span:first-child { color: var(--text2); }
+.pp-bar-label span:last-child { font-family: var(--mono); color: var(--text); }
+.pp-bar-track { background: rgba(255,255,255,0.06); border-radius: 4px; height: 6px; position: relative; }
+.pp-bar-fill { height: 6px; border-radius: 4px; }
+.pp-bar-threshold {
+  position: absolute; top: -4px; height: 14px; width: 2px;
+  background: var(--text3); border-radius: 1px;
+}
+.pp-kpi-row { display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.pp-kpi-row:last-child { border-bottom: none; }
+.pp-kpi-name { color: var(--text2); }
+.pp-kpi-nums { font-family: var(--mono); color: var(--text3); font-size: 12px; }
+.pp-constraints-row { display: flex; gap: 0.5rem; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.pp-constraints-row:last-child { border-bottom: none; }
+.pp-constraint-dot { width: 6px; height: 6px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.pp-constraint-text { font-size: 13px; color: var(--text2); line-height: 1.5; }
+.pp-runway { position: relative; height: 60px; margin: 1.5rem 0; }
+.pp-runway-line { position: absolute; top: 28px; left: 0; right: 0; height: 2px; background: var(--border-strong); }
+.pp-runway-progress { position: absolute; top: 28px; left: 0; height: 2px; background: var(--accent); }
+.pp-node { position: absolute; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; }
+.pp-node-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 24px; }
+.pp-node-dot.done { background: var(--accent); }
+.pp-node-dot.current { background: var(--accent); box-shadow: 0 0 0 4px rgba(0,200,150,0.2); width: 14px; height: 14px; margin-top: 22px; }
+.pp-node-dot.proj { background: transparent; border: 2px dashed var(--accent); }
+.pp-node-dot.future { background: transparent; border: 2px solid var(--border-strong); }
+.pp-node-label { font-family: var(--mono); font-size: 10px; color: var(--text3); margin-top: 4px; }
+
+/* CHALLENGE CARDS */
+.challenge { border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; margin: 1rem 0; }
+.challenge h4 { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 0.75rem; }
+.challenge-position { font-family: var(--mono); font-size: 11px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem; }
+
+/* Q&A */
+.qa { margin: 1rem 0; }
+.question { font-weight: 500; color: var(--text); font-size: 15px; margin-bottom: 0.5rem; padding-left: 1.5rem; position: relative; }
+.question::before { content: 'Q'; font-family: var(--mono); font-size: 10px; color: var(--accent2); position: absolute; left: 0; top: 3px; }
+.answer { color: var(--text2); font-size: 14px; padding-left: 1.5rem; margin-bottom: 1.5rem; }
+
+/* DIVIDER */
+hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+/* RATIONALE */
+.rationale-block { border-top: 1px solid var(--border); padding-top: 1.5rem; margin-top: 1.5rem; }
+.rationale-block h4 { font-size: 12px; font-family: var(--mono); color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+
+/* FOOTER */
+footer {
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+}
+.footer-note { font-family: var(--mono); font-size: 11px; color: var(--text3); }
+.footer-uid { font-family: var(--mono); font-size: 11px; color: var(--accent); }
+
+@media (max-width: 640px) {
+  .wrap { padding: 0 1.25rem; }
+  nav { padding: 0.75rem 1.25rem; }
+  .pp-header { padding: 1.25rem; }
+  .pp-hero, .pp-section { padding: 1.25rem; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">DeepThought / PM Internship</span>
+  <div class="nav-links">
+    <a href="#understanding">Understanding</a>
+    <a href="#strategy">Strategy</a>
+    <a href="#ux">UX Concept</a>
+    <a href="#wireframe">Wireframe</a>
+    <a href="#spec">Spec</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#rationale">Rationale</a>
+    <a href="#interview">Interview Prep</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <div class="hero-label">Product Management Internship — DeepThought</div>
+    <h1>Leadership Portfolio<br><span>Redesign Submission</span></h1>
+    <p style="max-width:600px; font-size:15px;">From monitoring dashboard to career pitch deck — a complete product design case study for the PDGMS employee portfolio experience.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item"><strong>Candidate:</strong> Submission for Review</div>
+      <div class="hero-meta-item"><strong>Reference Employee:</strong> Rajan Iyer · V2 · PDGMS-EMP-00512</div>
+      <div class="hero-meta-item"><strong>Month:</strong> March 2026</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 1: PRODUCT UNDERSTANDING -->
+<div class="section" id="understanding">
+  <div class="wrap">
+    <div class="section-label">Part 1</div>
+    <h2>Product Understanding</h2>
+
+    <div class="card-grid">
+      <div class="card-sm">
+        <div class="badge badge-blue" style="margin-bottom:0.75rem">Platform</div>
+        <h3 style="margin-top:0">What is PDGMS?</h3>
+        <p style="font-size:14px;">Performance Delivery & Growth Management System. A B2B SaaS operating system for Indian manufacturing MSMEs. It tracks contribution (what you deliver) and capability (how you grow) across a 5×5 organizational grid — 5 authority levels (V1–V5) by 5 horizontal layers (Goals → Execution). Every number is source-verified. No self-reporting.</p>
+      </div>
+      <div class="card-sm">
+        <div class="badge badge-green" style="margin-bottom:0.75rem">Surface</div>
+        <h3 style="margin-top:0">What is Aavahana?</h3>
+        <p style="font-size:14px;">The L1/L2 daily-use surface of PDGMS. Where employees plan, report, track career progression, build intellectual property, and participate in organizational rituals. It is the everyday loop — opened every day by V1 operators and V2 managers.</p>
+      </div>
+      <div class="card-sm">
+        <div class="badge badge-warn" style="margin-bottom:0.75rem">The Artifact</div>
+        <h3 style="margin-top:0">What is the Leadership Portfolio?</h3>
+        <p style="font-size:14px;">A monthly career document auto-generated when the employee submits their monthly report. It covers 6 axes: Deliverables, IP, KPIs (contribution) + Frameworks, Processes, Rituals (capability). Tagged with a permanent UID. Owned by the employee — not the organization.</p>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:2rem">
+      <table>
+        <thead>
+          <tr>
+            <th>Audience</th>
+            <th>Primary Use</th>
+            <th>What They Need</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>The employee</td><td>Monthly self-reflection</td><td>Pride, honest signal, trajectory clarity</td></tr>
+          <tr><td>Supervisor (V2)</td><td>Review conversations</td><td>Quick numeric scan, then conversation</td></tr>
+          <tr><td>Mentor / advisor</td><td>"Show your work" document</td><td>Narrative-first, jargon-free, portable</td></tr>
+          <tr><td>HR</td><td>Career progression decisions</td><td>Verified data, trajectory, gap drivers</td></tr>
+          <tr><td>Future self</td><td>Retrospective career evidence</td><td>Permanence, identity, context</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card card-accent" style="margin-top:1.5rem">
+      <p style="color:var(--text); margin-bottom:0;"><strong>The problem this redesign solves:</strong> The current portfolio looks like a dashboard — metric widgets with equal visual weight, no narrative hierarchy, anonymous feel, and jargon-heavy labels. The employee opens it and sees numbers, not a story. The redesign transforms it into a career artifact the employee would be proud to show a mentor or take to a new employer — narrative-first, personally identified, progressive disclosure of evidence.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 2: DESIGN STRATEGY -->
+<div class="section" id="strategy">
+  <div class="wrap">
+    <div class="section-label">Part 2</div>
+    <h2>Design Strategy</h2>
+
+    <h3>Why dashboards fail here</h3>
+    <p>Dashboards are designed for monitoring — scanning many metrics frequently to detect deviation. They optimize for information density and equal visual weight because every metric matters equally in a monitoring context. The Leadership Portfolio is the opposite: it is read infrequently (monthly), by a person with an emotional stake in the outcome, who needs to understand a coherent story rather than detect anomalies. Presenting 6 axes of data at equal visual weight creates anxiety, not insight. When everything is equally loud, nothing communicates.</p>
+    <p>The dashboard pattern also fails on portability. A Jira-style layout assumes the reader is inside the system. The portfolio's UID is designed to follow the employee after they leave — meaning it must communicate clearly to a mentor who has never heard of PDGMS, V-levels, or IP commits.</p>
+
+    <h3>Why pitch-deck mindset is better</h3>
+    <p>A pitch deck answers a question in the first 3 seconds ("strong month" / "difficult month"), then builds evidence for that claim progressively. The reader contracts with the document — they accept the headline, then choose how deep to go. This mirrors how people actually read career documents: skim the signal, read the story if it's interesting, drill into evidence if they need proof.</p>
+    <p>Critically, a pitch deck is <strong>authored</strong> — it has a point of view. The Leadership Portfolio narrative should feel like the employee's voice (even if server-generated), not a stat readout. The difference between "Composite score: 71" and "Rajan's strongest month since joining" is the difference between a dashboard and a document.</p>
+
+    <h3>The user's emotional state</h3>
+    <p>The employee opening their portfolio is in one of three states: proud (good month, wants validation), uncertain (mixed month, needs honest interpretation), or anxious (missed targets, dreads the numbers). The design must work for all three. The signal at the top must be honest but human — an adjective and a sentence, not a score ring. The constraint section must feel like professional candor, not a complaint log. The trajectory section must close on forward momentum regardless of this month's outcome.</p>
+
+    <h3>Information hierarchy strategy</h3>
+    <div class="card-grid">
+      <div class="card-sm card-accent">
+        <div class="badge badge-green" style="margin-bottom:0.75rem">Layer 1 — 3 seconds</div>
+        <p style="font-size:14px; margin-bottom:0;"><strong>Who</strong> (identity bar) + <strong>How did I do this month?</strong> (signal sentence + pace badge). Full-width, cannot be missed. Employee name, role, month, and one human sentence.</p>
+      </div>
+      <div class="card-sm">
+        <div class="badge badge-blue" style="margin-bottom:0.75rem">Layer 2 — 60 seconds</div>
+        <p style="font-size:14px; margin-bottom:0;"><strong>The story</strong> — Contribution narrative + Capability narrative. Two prose paragraphs, each with 2–3 supporting data chips. The meat of the document.</p>
+      </div>
+      <div class="card-sm">
+        <div class="badge badge-muted" style="margin-bottom:0.75rem">Layer 3 — on demand</div>
+        <p style="font-size:14px; margin-bottom:0;"><strong>The evidence</strong> — KPI table, constraint log, individual deliverable list, capability bars, career runway. Available but not forced. Disclosed progressively.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 3: UX CONCEPT -->
+<div class="section" id="ux">
+  <div class="wrap">
+    <div class="section-label">Part 3</div>
+    <h2>Final UX Concept — Full Page Structure</h2>
+    <p>One opinionated structure. No alternatives. This is the layout and content hierarchy I'm committing to, with justification for each choice.</p>
+
+    <h3>Header / Identity Bar</h3>
+    <div class="card">
+      <p><strong>Content:</strong> Portfolio UID (top right, muted monospace — permanent, sacred, always visible) · Employee name (large serif) · Role + Program + Organization (muted sans) · Month label (e.g. "March 2026") · Generated date (very small, far right)</p>
+      <p style="margin-bottom:0;"><strong>Rationale:</strong> Establishes "this is MY document." Name is prominent because the portfolio is personal. UID is always visible because permanence is a feature. Role and program establish context for external readers (mentor, future employer) without jargon.</p>
+    </div>
+
+    <h3>Hero Section — "How did I do this month?"</h3>
+    <div class="card">
+      <p><strong>Signal sentence:</strong> A single human sentence with an adjective. Generated server-side from composite score + pace + dominant axis. Format: "[Qualifier adjective] month — [what drove it]. [Forward-momentum close]." Example: "Strongest month since joining — composite score climbed 11 points, driven by a breakthrough in Facility 3 batch validation. Tracking ahead of V3 schedule."</p>
+      <p><strong>Score + Pace row:</strong> Composite score (large mono number, not a ring — rings add complexity without clarity), Current Level badge (V2), Pace status pill (ahead / on_track / behind with color), Score delta from last month (+7 ▲ in accent green).</p>
+      <p style="margin-bottom:0;"><strong>Why not a score ring:</strong> Score rings encourage obsessive metric comparison. A number + a sentence communicates the same information with more warmth. The delta (+7) is more actionable than a ring at 71/100.</p>
+    </div>
+
+    <h3>Contribution Highlights — "What did I ship?"</h3>
+    <div class="card">
+      <p><strong>Structure:</strong> Section narrative paragraph (server-generated, 3–4 sentences). Then two data panels side by side: <em>Work Delivered</em> (16/20 completed — large stat + progress indicator + status breakdown chips for in-progress/pending/not started) and <em>Original Work</em> (7 items — count + top 3 descriptions as chips with dates). IP items listed by description, not ID — jargon-free.</p>
+      <p style="margin-bottom:0;"><strong>Disclosure:</strong> Full deliverable list is collapsed behind "View all 20 deliverables →" — only visible on click. The top work is surfaced, not the queue.</p>
+    </div>
+
+    <h3>Capability Growth — "How am I developing?"</h3>
+    <div class="card">
+      <p><strong>Structure:</strong> Section narrative first (the interpretation). Then 5 horizontal bars: Delivery, Original Work, Targets, Thinking Frameworks, Org Processes, Engagement. Each bar has a V3 threshold marker at the required score (not always 60 — pulled from ladder criteria). Two bars below threshold (Frameworks 52, Processes 58) are visually distinct but not alarming — amber tone, not red. Bars above threshold are in accent green.</p>
+      <p style="margin-bottom:0;"><strong>Labels used:</strong> Delivery · Original Work · Target Achievement · Framework Thinking · Process Adoption · Engagement (never axis names). Threshold line labeled "V3 minimum" not "60".</p>
+    </div>
+
+    <h3>KPI Impact — "Did I hit my targets?"</h3>
+    <div class="card">
+      <p><strong>Structure:</strong> Compact table. KPI name (plain English) · Target · Actual · Status (hit/miss/partial chips) · Verified indicator. Narrative sentence above the table: "Hit 3 of 5 program targets. Equipment qualifications and SOP approvals exceeded targets; batch success rate was impacted by a cleanroom excursion." Table is never hidden — it's compact enough to show always. Missed KPIs are not hidden but also not alarmed — they're in muted color, not red warning boxes.</p>
+      <p style="margin-bottom:0;"><strong>Why always visible:</strong> KPI accountability is a core function of the document. Hiding misses would undermine trust and diagnostic value. The narrative above the table provides the "why" that turns data into story.</p>
+    </div>
+
+    <h3>Constraints — "What blocked me?"</h3>
+    <div class="card">
+      <p><strong>Framing shift:</strong> This section is titled "What I navigated this month" — not "Blockers" or "Constraints." This is a professional reframe: every competent operator navigates obstacles; documenting them is evidence of professional self-awareness, not complaint.</p>
+      <p><strong>Structure:</strong> Two summary stats (8 raised · 5 resolved → "63% resolved") + resolution rate sentence. Then top 3–5 constraints as short prose statements with type badge (Budget / Talent / Approvals / Dependencies / Assumptions) and status dot (green = resolved, orange = open). Resolved constraints are listed first — lead with wins.</p>
+      <p style="margin-bottom:0;"><strong>What is NOT shown:</strong> Constraint ticket IDs, exact dates, the raw type enum values. The audience is not a PM reading a ticket queue — it's a mentor reading a career document.</p>
+    </div>
+
+    <h3>Career Trajectory — "Where am I headed?"</h3>
+    <div class="card">
+      <p><strong>Structure:</strong> Section closes the document on forward momentum. Visual career runway: a horizontal timeline with nodes for achieved levels (V1, V2 — filled), current position (pulse indicator), projected next level (V3 — dashed, with projected date), and planned date (small annotation showing "3 months ahead of plan").</p>
+      <p><strong>Gap drivers:</strong> Below the runway, 2–3 short statements: "Framework Thinking — 8 points to V3 threshold" and "Process Adoption — 2 points to V3 threshold." These are actionable, not punitive — framed as "what moves the needle" not "what you failed at."</p>
+      <p style="margin-bottom:0;"><strong>Narrative close:</strong> Server-generated sentence that ends the document on momentum: "At current pace, V3 eligibility by February 2027 — 3 months ahead of plan." This is the emotional close of the career artifact.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 4: WIREFRAME -->
+<div class="section" id="wireframe">
+  <div class="wrap">
+    <div class="section-label">Part 4</div>
+    <h2>Low-Fidelity Wireframe — ASCII Layout</h2>
+    <p>Full page structure for Rajan Iyer's March 2026 portfolio. Every element maps to a real backend field.</p>
+
+    <div class="wireframe"><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> IDENTITY BAR                               </span><span class="wf-data">        UID: PDGMS-EMP-00512
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ RAJAN IYER
+ Production Planning Lead — Sterile Injectables
+ Facility 3 Commercialization · Vayura Lifesciences
+                                              MARCH 2026
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> HERO — HOW DID I DO THIS MONTH?
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ "Strongest month since joining — composite score climbed
+  7 points, driven by a breakthrough in batch validation.
+  Tracking ahead of V3 schedule."
+
+  ┌──────────────┐  ┌─────────────┐  ┌──────────────────────┐
+  │  71           │  │  V2          │  │  ↑ AHEAD OF PLAN     │
+  │  Composite    │  │  Current     │  │  Proj. V3: Feb 2027  │
+  │  Score        │  │  Level       │  │  (3 mo ahead)        │
+  │  +7 ▲         │  │              │  │                      │
+  └──────────────┘  └─────────────┘  └──────────────────────┘
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> CONTRIBUTION HIGHLIGHTS — WHAT DID I SHIP?
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ [NARRATIVE PARAGRAPH — 3-4 sentences. Story of the month's
+  delivery. Key wins named. Breaking the QA logjam. SOP now
+  adopted org-wide.]
+
+  ┌──────────────────────────────┬─────────────────────────────┐
+  │  WORK DELIVERED              │  ORIGINAL WORK               │
+  │                              │                              │
+  │  16 / 20                     │  7 items created             │
+  │  ████████████████░░░░        │                              │
+  │                              │  · Process validation        │
+  │  2 in progress               │    protocol — lyo. line      │
+  │  1 awaiting review           │  · Deviation SOP (now        │
+  │  1 not started               │    org-wide standard)        │
+  │                              │  · Yield optimization rpt    │
+  │  [View all 20 →]             │  [+ 4 more]                  │
+  └──────────────────────────────┴─────────────────────────────┘
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> CAPABILITY GROWTH — HOW AM I DEVELOPING?
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ [NARRATIVE — framework gap named honestly with growth framing]
+
+  Delivery          ████████████████░░░░  80
+  Original Work     ██████████████░░░░░░  74
+  Target Achievement████████████░░░░░░░░  68
+  Engagement        █████████████████░░░  85
+  Framework Think.  ██████████░░░░░░░░░░  52  ← below V3 min
+  Process Adoption  ███████████░░░░░░░░░  58  ← below V3 min
+                    ·           |
+                               V3 threshold
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> KPI IMPACT — DID I HIT MY TARGETS?
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ Hit 3 of 5 program targets. Equipment qualifications and
+ SOP approvals exceeded targets.
+
+  KPI                          TARGET   ACTUAL  STATUS   VERIFIED
+  ─────────────────────────────────────────────────────────────
+  Batch Success Rate           92%      88%    [MISS]    ✓
+  Equipment Qualifications     8        10     [HIT]     ✓
+  SOPs Drafted & Approved      5        7      [HIT]     ✓
+  Deviation Closure Rate       90%      78%    [MISS]    —
+  Operator Training Batches    4        4      [HIT]     —
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> WHAT I NAVIGATED — SECTION (collapsed by default)
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ 8 obstacles logged · 5 resolved (63%)
+
+  ▼ [Show details]
+
+  ● RESOLVED  HEPA filter delay — HEPA replacement for       [Assumptions]
+              Cleanroom 3B resolved after 11 days. Fixed
+              sequential review process (saves 3 wks/protocol)
+  ● RESOLVED  Regulatory review bottleneck — switched to     [Approvals]
+              joint review sessions
+  ○ OPEN      Contract lab turnaround — 4 deviations         [Dependencies]
+              awaiting results 18+ days
+  ○ OPEN      Second shift supervisor vacancy — production    [Talent]
+              capped at 60% capacity since February
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+</span><span class="wf-label"> CAREER TRAJECTORY — WHERE AM I HEADED?
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ RUNWAY  ────────────────────────────────────────────────────
+         V1         V2        [V3]------plan   V4        V5
+         ●          ◉          ◎               ○         ○
+         Aug'24     Aug'25    Feb'27           Aug'30    Aug'36
+                              (3 mo. ahead)
+
+ To reach V3 eligibility:
+   Framework Thinking — 8 points remaining   ████████▓▓▓░
+   Process Adoption   — 2 points remaining   █████████████░
+
+ "At current pace, V3 eligibility by February 2027 —
+  3 months ahead of plan."
+
+</span><span class="wf-section">━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━</span>
+<span class="wf-data">
+ PDGMS-EMP-00512 · PF-2026-03-00512 · Generated 2 Apr 2026
+</span></div>
+  </div>
+</div>
+
+
+<!-- PART 4b: VISUAL PORTFOLIO PREVIEW -->
+<div class="section" style="padding-top:0; border-bottom:none;" id="preview">
+  <div class="wrap">
+    <h3 style="margin-top:0; margin-bottom:1.5rem;">High-Fidelity Preview — Live Mock</h3>
+    <p>How the above wireframe renders in the final design system. Every value maps to a real field in the mock data.</p>
+
+    <div class="portfolio-preview">
+      <!-- IDENTITY BAR -->
+      <div class="pp-header">
+        <div>
+          <div class="pp-uid">PDGMS-EMP-00512 · PF-2026-03-00512</div>
+          <div class="pp-name" style="margin-top:6px;">Rajan Iyer</div>
+          <div class="pp-role">Production Planning Lead — Sterile Injectables<br>Facility 3 Commercialization · Vayura Lifesciences</div>
+        </div>
+        <div style="text-align:right;">
+          <div class="badge badge-muted">March 2026</div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px;">Generated 2 Apr 2026</div>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="pp-hero">
+        <div class="pp-signal">
+          <em>Strongest month since joining</em> — composite score climbed 7 points, driven by a breakthrough in Facility 3 batch validation. Tracking ahead of V3 schedule.
+        </div>
+        <div class="pp-score-row">
+          <div class="pp-score-item">
+            <div class="pp-score-num">71</div>
+            <div class="pp-score-label">Composite<br>+7 from last month</div>
+          </div>
+          <div style="width:1px;background:var(--border);align-self:stretch;margin:0 0.5rem;"></div>
+          <div class="pp-score-item">
+            <div class="pp-score-num">V2</div>
+            <div class="pp-score-label">Current<br>Level</div>
+          </div>
+          <div style="width:1px;background:var(--border);align-self:stretch;margin:0 0.5rem;"></div>
+          <div class="pp-score-item" style="display:flex;align-items:center;">
+            <div class="pp-pace">↑ Ahead of V3 plan · Feb 2027</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTRIBUTION -->
+      <div class="pp-section">
+        <div class="pp-section-label">Contribution Highlights</div>
+        <div class="pp-narrative">Rajan shipped 16 of 20 deliverables — his highest completion rate since the Facility 3 program launched. The process validation protocol was the critical win: it had been cycling in regulatory review since December, and Rajan broke the logjam by organizing joint review sessions. The deviation investigation SOP he created has since been mandated as the standard across all three manufacturing facilities.</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;">
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Work Delivered</div>
+            <div style="font-family:var(--mono);font-size:28px;font-weight:500;">16<span style="font-size:16px;color:var(--text3)">/20</span></div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:4px;height:6px;margin:10px 0;">
+              <div style="width:80%;height:6px;border-radius:4px;background:var(--accent);"></div>
+            </div>
+            <div class="pp-chips" style="margin-top:8px;">
+              <span class="pp-chip"><span>2</span> in progress</span>
+              <span class="pp-chip" style="border-color:rgba(245,166,35,0.2);"><span>1</span> awaiting review</span>
+              <span class="pp-chip"><span>1</span> not started</span>
+            </div>
+          </div>
+          <div style="background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:1rem;">
+            <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:8px;">Original Work</div>
+            <div style="font-family:var(--mono);font-size:28px;font-weight:500;">7 <span style="font-size:14px;color:var(--text3)">items</span></div>
+            <div style="font-size:12px;color:var(--text2);margin-top:10px;line-height:1.6;">
+              · Process validation protocol — lyo. injectable line<br>
+              · Deviation investigation SOP (now org standard)<br>
+              · Yield optimization report — vial line 2
+              <span style="color:var(--text3);"> +4 more</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CAPABILITY -->
+      <div class="pp-section">
+        <div class="pp-section-label">Capability Growth</div>
+        <div class="pp-narrative">Delivery and engagement are Rajan's strongest areas — he ships consistently and participates in every organizational ritual. The gap is in framework application and process adoption: Rajan tends to solve problems through direct technical troubleshooting rather than applying structured diagnostic frameworks — effective short-term, but root causes sometimes recur. This is the primary growth area for V3 readiness.</div>
+        <div style="margin-top:1rem;">
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Engagement</span><span>85</span></div>
+            <div class="pp-bar-track"><div class="pp-bar-fill" style="width:85%;background:var(--accent);"></div></div>
+          </div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Delivery</span><span>80</span></div>
+            <div class="pp-bar-track"><div class="pp-bar-fill" style="width:80%;background:var(--accent);"></div></div>
+          </div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Original Work</span><span>74</span></div>
+            <div class="pp-bar-track"><div class="pp-bar-fill" style="width:74%;background:var(--accent);"></div></div>
+          </div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Target Achievement</span><span>68</span></div>
+            <div class="pp-bar-track"><div class="pp-bar-fill" style="width:68%;background:var(--accent);"></div></div>
+          </div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Process Adoption</span><span style="color:var(--warn)">58</span></div>
+            <div class="pp-bar-track">
+              <div class="pp-bar-fill" style="width:58%;background:var(--warn);"></div>
+              <div class="pp-bar-threshold" style="left:60%;"></div>
+            </div>
+          </div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Framework Thinking</span><span style="color:var(--warn)">52</span></div>
+            <div class="pp-bar-track">
+              <div class="pp-bar-fill" style="width:52%;background:var(--warn);"></div>
+              <div class="pp-bar-threshold" style="left:60%;"></div>
+            </div>
+          </div>
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);margin-top:8px;">│ = V3 minimum threshold</div>
+        </div>
+      </div>
+
+      <!-- KPI -->
+      <div class="pp-section">
+        <div class="pp-section-label">KPI Impact</div>
+        <div class="pp-narrative">Hit 3 of 5 program targets. Equipment qualifications (10 vs 8) and SOP approvals (7 vs 5) both overperformed — Rajan front-loaded qualification work to clear the path for Q2 commercial batches. Batch success rate missed due to a cleanroom particulate excursion that took 11 days to investigate.</div>
+        <div style="margin-top:1rem;">
+          <div class="pp-kpi-row"><div class="pp-kpi-name">Batch Success Rate</div><div class="pp-kpi-nums">88 / 92%</div><div><span class="badge badge-danger">Miss</span></div></div>
+          <div class="pp-kpi-row"><div class="pp-kpi-name">Equipment Qualifications</div><div class="pp-kpi-nums">10 / 8 items</div><div><span class="badge badge-green">Hit</span></div></div>
+          <div class="pp-kpi-row"><div class="pp-kpi-name">SOPs Drafted &amp; Approved</div><div class="pp-kpi-nums">7 / 5 docs</div><div><span class="badge badge-green">Hit</span></div></div>
+          <div class="pp-kpi-row"><div class="pp-kpi-name">Deviation Closure Rate</div><div class="pp-kpi-nums">78 / 90%</div><div><span class="badge badge-danger">Miss</span></div></div>
+          <div class="pp-kpi-row"><div class="pp-kpi-name">Operator Training Batches</div><div class="pp-kpi-nums">4 / 4</div><div><span class="badge badge-green">Hit</span></div></div>
+        </div>
+      </div>
+
+      <!-- CONSTRAINTS -->
+      <div class="pp-section">
+        <div class="pp-section-label">What I Navigated</div>
+        <div style="display:flex;gap:1.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+          <div><span style="font-family:var(--mono);font-size:22px;font-weight:500;">8</span><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;">Obstacles logged</div></div>
+          <div><span style="font-family:var(--mono);font-size:22px;font-weight:500;color:var(--accent);">5</span><div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;">Resolved (63%)</div></div>
+        </div>
+        <div class="pp-narrative" style="font-size:13px;">The HEPA filter delay was the costliest obstacle — two failed batches and 11 days of investigation. Rajan resolved the regulatory review bottleneck by switching to joint review sessions, saving 3 weeks per protocol.</div>
+        <div style="margin-top:0.75rem;">
+          <div class="pp-constraints-row">
+            <div class="pp-constraint-dot" style="background:var(--accent);"></div>
+            <div class="pp-constraint-text"><strong style="color:var(--text);">HEPA filter delay resolved</strong> — Cleanroom 3B particulate excursion contained; root cause confirmed. <span class="badge badge-muted" style="vertical-align:middle;">Assumptions</span></div>
+          </div>
+          <div class="pp-constraints-row">
+            <div class="pp-constraint-dot" style="background:var(--accent);"></div>
+            <div class="pp-constraint-text"><strong style="color:var(--text);">Regulatory review bottleneck fixed</strong> — switched to joint sessions, saves 3 weeks per protocol. <span class="badge badge-muted" style="vertical-align:middle;">Approvals</span></div>
+          </div>
+          <div class="pp-constraints-row">
+            <div class="pp-constraint-dot" style="background:var(--warn);"></div>
+            <div class="pp-constraint-text"><strong style="color:var(--text);">Contract lab turnaround ongoing</strong> — 4 deviations awaiting results 18+ days. <span class="badge badge-muted" style="vertical-align:middle;">Dependencies</span></div>
+          </div>
+          <div class="pp-constraints-row">
+            <div class="pp-constraint-dot" style="background:var(--warn);"></div>
+            <div class="pp-constraint-text"><strong style="color:var(--text);">Second shift vacancy open</strong> — production at 60% capacity since February. <span class="badge badge-muted" style="vertical-align:middle;">Talent</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRAJECTORY -->
+      <div class="pp-section">
+        <div class="pp-section-label">Career Trajectory</div>
+        <div class="pp-narrative">Rajan is tracking ahead of plan for V3 (Program Lead) — projected February 2027, nearly 3 months ahead of the planned May 2027 target. Delivery and original work scores already exceed V3 thresholds. Two areas to close: framework thinking (8 points) and process adoption (2 points).</div>
+        <div class="pp-runway">
+          <div class="pp-runway-line"></div>
+          <div class="pp-runway-progress" style="width:32%;"></div>
+          <div class="pp-node" style="left:5%;">
+            <div class="pp-node-dot done"></div>
+            <div class="pp-node-label">V1<br>Aug'24</div>
+          </div>
+          <div class="pp-node" style="left:27%;">
+            <div class="pp-node-dot current"></div>
+            <div class="pp-node-label">V2<br>Aug'25</div>
+          </div>
+          <div class="pp-node" style="left:55%;">
+            <div class="pp-node-dot proj"></div>
+            <div class="pp-node-label" style="color:var(--accent);">V3<br>Feb'27</div>
+          </div>
+          <div class="pp-node" style="left:78%;">
+            <div class="pp-node-dot future"></div>
+            <div class="pp-node-label">V4<br>Aug'30</div>
+          </div>
+          <div class="pp-node" style="left:96%;">
+            <div class="pp-node-dot future"></div>
+            <div class="pp-node-label">V5<br>Aug'36</div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;">
+          <div style="font-family:var(--mono);font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;">To V3 Eligibility</div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Framework Thinking</span><span style="color:var(--text3)">52 → 60 needed</span></div>
+            <div class="pp-bar-track">
+              <div class="pp-bar-fill" style="width:52%;background:var(--warn);"></div>
+              <div class="pp-bar-threshold" style="left:60%;"></div>
+            </div>
+          </div>
+          <div class="pp-bar-row">
+            <div class="pp-bar-label"><span>Process Adoption</span><span style="color:var(--text3)">58 → 60 needed</span></div>
+            <div class="pp-bar-track">
+              <div class="pp-bar-fill" style="width:58%;background:var(--warn);"></div>
+              <div class="pp-bar-threshold" style="left:60%;"></div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:1.5rem;padding:1rem;background:rgba(0,200,150,0.05);border:1px solid rgba(0,200,150,0.15);border-radius:8px;font-size:14px;color:var(--text);">
+          At current pace, V3 eligibility by <strong>February 2027</strong> — 3 months ahead of the planned May 2027 target.
+        </div>
+      </div>
+
+    </div><!-- end portfolio-preview -->
+  </div>
+</div>
+
+
+<!-- PART 5: SPEC -->
+<div class="section" id="spec">
+  <div class="wrap">
+    <div class="section-label">Part 5</div>
+    <h2>High-Fidelity Design Specification</h2>
+    <p>Implementable in Figma. Every section, every component, every spacing decision.</p>
+
+    <h3>Global Tokens</h3>
+    <div class="card">
+      <div class="card-grid" style="margin:0;">
+        <div>
+          <strong style="font-size:13px;display:block;margin-bottom:8px;font-family:var(--mono);">Colors</strong>
+          <div style="font-size:13px;color:var(--text2);font-family:var(--mono);line-height:2;">
+            bg: #0d0f14<br>surface: #141720<br>surface2: #1b1f2a<br>accent: #00c896<br>warn: #f5a623<br>danger: #ff4d6a<br>text: #e8e9ec<br>text2: #9ba1b0<br>text3: #5e6475
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:13px;display:block;margin-bottom:8px;font-family:var(--mono);">Typography</strong>
+          <div style="font-size:13px;color:var(--text2);font-family:var(--mono);line-height:2;">
+            display: Playfair Display<br>mono: DM Mono<br>body: DM Sans 300/400/500<br>base: 16px / 1.7 line-height
+          </div>
+        </div>
+        <div>
+          <strong style="font-size:13px;display:block;margin-bottom:8px;font-family:var(--mono);">Spacing</strong>
+          <div style="font-size:13px;color:var(--text2);font-family:var(--mono);line-height:2;">
+            Section padding: 80px 0<br>Card padding: 24px<br>Card radius: 12px<br>Chip radius: 6px<br>Gap between cards: 16px<br>Max content width: 900px
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <h3>Section-by-Section Specification</h3>
+
+    <div class="spec-block">
+      <h4>Identity Bar</h4>
+      <ul>
+        <li>Full width, 1px bottom border</li>
+        <li>Left: UID in DM Mono 11px text3 · Name in Playfair Display 22px 500 · Role + Program in DM Sans 13px text2</li>
+        <li>Right: Month badge (DM Mono 10px, badge-muted) · Generated date DM Mono 10px text3</li>
+        <li>Padding: 24px 32px</li>
+        <li>No avatar — portfolio is narrative, not social profile. Avatar adds nothing to a career document.</li>
+      </ul>
+    </div>
+
+    <div class="spec-block">
+      <h4>Hero Section</h4>
+      <ul>
+        <li>Background: subtle accent radial gradient overlay (4% opacity) on surface2</li>
+        <li>Signal sentence: Playfair Display 20px 400, line-height 1.4. Qualifier adjective in accent color. Max 2 lines.</li>
+        <li>Score row: 3 items separated by 1px vertical dividers. Composite score: DM Mono 26px 500. Level: DM Mono 26px 500. Pace: pill component (border-radius 20px, accent border + bg)</li>
+        <li>Score delta: DM Mono 12px in accent color with ▲ prefix</li>
+        <li>Padding: 32px</li>
+        <li>Progressive disclosure: score row always visible, previous month score visible on hover of delta</li>
+      </ul>
+    </div>
+
+    <div class="spec-block">
+      <h4>Contribution Highlights</h4>
+      <ul>
+        <li>Narrative paragraph: DM Sans 14px text, line-height 1.7, full width, margin-bottom 20px</li>
+        <li>Two-panel grid: 1fr 1fr, 16px gap</li>
+        <li>Each panel: surface bg, 1px border, 8px radius, 16px padding</li>
+        <li>Panel heading: DM Mono 10px text3 uppercase 0.1em tracking</li>
+        <li>Main stat: DM Mono 28px 500 with /total in 16px text3</li>
+        <li>Progress bar: 6px height, accent fill, surface bg track, 4px radius</li>
+        <li>Status chips: DM Mono 12px, surface bg + border, 6px radius, 6px 12px padding</li>
+        <li>IP items: 12px DM Sans text2, bullet list, 3 visible + "+N more" in text3</li>
+        <li>"View all" link: DM Mono 11px accent, cursor pointer (triggers disclosure panel)</li>
+      </ul>
+    </div>
+
+    <div class="spec-block">
+      <h4>Capability Growth Bars</h4>
+      <ul>
+        <li>Narrative paragraph full-width above bars</li>
+        <li>6 bars, each 26px total height (label row 14px + 6px gap + bar 6px)</li>
+        <li>Label: DM Sans 12px text2 left · Score DM Mono 12px right</li>
+        <li>Track: 6px height, rgba(255,255,255,0.06), 4px radius</li>
+        <li>Fill: accent color when above threshold · warn color (#f5a623) when below</li>
+        <li>Threshold marker: 14px tall 2px wide rect at threshold position, text3 color, labeled "V3 min" in 10px DM Mono text3 below last bar</li>
+        <li>Score label changes to warn color when below threshold</li>
+        <li>8px margin between bars</li>
+      </ul>
+    </div>
+
+    <div class="spec-block">
+      <h4>KPI Impact Table</h4>
+      <ul>
+        <li>Narrative sentence above table (DM Sans 14px text)</li>
+        <li>Table: no outer border, rows separated by 1px border</li>
+        <li>Columns: KPI Name (text, 1fr) · Target/Actual (DM Mono 12px text3, auto) · Status badge (auto)</li>
+        <li>Status badges: badge-green / badge-danger / badge-warn for hit/miss/partial</li>
+        <li>Verified indicator: small checkmark in text3 or dash for unverified — not prominent, but present</li>
+        <li>Row height: 44px minimum</li>
+        <li>Miss rows: no red background — status badge is sufficient signal. Neutral treatment.</li>
+      </ul>
+    </div>
+
+    <div class="spec-block">
+      <h4>What I Navigated (Constraints)</h4>
+      <ul>
+        <li>Summary stat row: two numbers (total logged, resolved) in DM Mono 22px 500, labels in DM Mono 10px text3</li>
+        <li>Narrative sentence: DM Sans 14px text2, margin-bottom 12px</li>
+        <li>Constraint list: resolved items FIRST, then open items</li>
+        <li>Each row: 6px dot (accent for resolved, warn for open) · strong title in text · body description in text2 · type badge in badge-muted</li>
+        <li>Dot is round, 6px, flex-shrink 0, margin-top 6px for alignment with first text line</li>
+        <li>Section title: "What I Navigated" — never "Blockers" or "Constraints"</li>
+        <li>No ticket IDs in the UI</li>
+      </ul>
+    </div>
+
+    <div class="spec-block">
+      <h4>Career Trajectory</h4>
+      <ul>
+        <li>Narrative paragraph above runway</li>
+        <li>Runway: position: relative container, 60px height. Line at 29px top. Progress fills to current position. Nodes: 10px dots for achieved, 14px current (with 4px glow ring), dashed for projected, empty border for future.</li>
+        <li>Node labels: DM Mono 10px text3 below dot — level + date</li>
+        <li>Gap driver bars: same spec as capability bars, but labeled "X → Y needed" instead of score only</li>
+        <li>Close card: accent-tinted background, 1px accent border, 8px radius. DM Sans 14px text. Projected date bolded.</li>
+        <li>This section is always fully visible — never collapsed. It provides the emotional close of the document.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 6: CHALLENGES -->
+<div class="section" id="challenges">
+  <div class="wrap">
+    <div class="section-label">Part 6</div>
+    <h2>Design Challenges — Clear Positions</h2>
+
+    <div class="challenge">
+      <h4>Challenge 1: The Signal — Sentence over score ring</h4>
+      <div class="challenge-position">Position: Human sentence + delta number. No rings.</div>
+      <p style="font-size:14px;">A score ring at 71/100 communicates a number. A sentence communicates a month. "Strongest month since joining — composite score climbed 7 points, driven by a breakthrough in batch validation" answers the same question with context, causality, and narrative ownership. The ring also invites comparison (71 vs 64 vs 58) in a way that breeds anxiety. The sentence is a statement, not a metric to be compared. The delta (+7) gives the same directional information as the ring without the circular anxiety trigger. Score rings also fail for external readers who have no benchmark for what 71 means in a PDGMS context.</p>
+    </div>
+
+    <div class="challenge">
+      <h4>Challenge 2: Story vs Data — Narrative first, always</h4>
+      <div class="challenge-position">Position: Narrative leads every section. Data is evidence below it.</div>
+      <p style="font-size:14px;">The supervisor concern from Experiment 2 ("supervisors wanted numbers first") is valid but solvable without flipping the order. The solution is to front-load the numbers IN the narrative — "Hit 3 of 5 program targets" leads the KPI section narrative. The supervisor gets the number in the first sentence of the paragraph. The employee gets the story. One layout serves both. The alternative — data first, story second — makes the narrative feel like a footnote and undermines the career artifact feel entirely. This is a portfolio, not a scorecard. The design holds the narrative-first position without compromise.</p>
+    </div>
+
+    <div class="challenge">
+      <h4>Challenge 3: Six Sections — Selective disclosure</h4>
+      <div class="challenge-position">Position: All 6 sections visible, but not all equally expanded.</div>
+      <p style="font-size:14px;">Removing sections would break data model integrity and surprise returning users. Merging sections (Executive Summary + Career Trajectory) would lose the emotional pacing — the signal at the top and the trajectory close at the bottom serve distinct psychological functions. The solution is selective default state: Contribution, Capability, and Career Trajectory are always fully expanded (richest data, highest emotional value). KPI Impact shows as a compact table. Constraints section header shows the summary stats but body is collapsed by default — click reveals constraint list. This way the document is readable in 60 seconds in its default state and fully transparent on demand.</p>
+    </div>
+
+    <div class="challenge">
+      <h4>Challenge 4: Constraints — Professional candor framing</h4>
+      <div class="challenge-position">Position: Rename "What I Navigated." Lead with resolved. No ticket IDs.</div>
+      <p style="font-size:14px;">The reframe is not cosmetic — it changes the author's relationship to the content. "What I Navigated" positions the employee as an agent who encountered and addressed obstacles, not a victim reporting blockers. Listing resolved constraints first (leads with what was accomplished), using descriptive prose instead of ticket fields (career document, not Jira), and showing the resolution rate as a headline stat (63% resolved is a capability signal) all contribute to a tone of professional candor rather than complaint. Open constraints are present but muted — they're evidence that the employee is documenting reality honestly, not that they failed.</p>
+    </div>
+
+    <div class="challenge">
+      <h4>Challenge 5: Portability and Identity</h4>
+      <div class="challenge-position">Position: No internal jargon in display text. UID always visible.</div>
+      <p style="font-size:14px;">The design eliminates all PDGMS-internal terminology from the display layer: IP Commits → Original Work, QA Pending → Awaiting Review, Rituals → Engagement, V3 → "next level" in narrative prose (V3 used only as a label, not explained). V-level labels (V1, V2, V3) are kept because they're generic enough to be self-explanatory and removing them would require inventing substitute language. The UID is prominent in the header — it is the permanence mechanism and the employee's proof of work. The organization name (Vayura Lifesciences), program name (Facility 3 Commercialization), and month create enough context for an external reader without requiring PDGMS system knowledge.</p>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 7: RATIONALE -->
+<div class="section" id="rationale">
+  <div class="wrap">
+    <div class="section-label">Part 7</div>
+    <h2>Design Rationale Document</h2>
+    <p style="font-family:var(--mono);font-size:11px;color:var(--text3);">2-page equivalent — suitable for submission with the assignment</p>
+
+    <div class="card" style="margin-top:1.5rem;">
+      <div class="rationale-block" style="border-top:none;padding-top:0;margin-top:0;">
+        <h4>Design Goals</h4>
+        <p style="font-size:14px;">The Leadership Portfolio redesign has three goals in order of priority. First: transform the document from a monitoring artifact into a career artifact — something the employee experiences as evidence of their growth, not a score report they're anxious about. Second: make the signal immediately legible — the employee should know how they did in three seconds without counting metric widgets. Third: preserve the data integrity that makes PDGMS valuable — every number must map to a verified backend field, and the design must not paper over misses or gaps.</p>
+        <p style="font-size:14px;margin-bottom:0;">These goals exist in productive tension. A career portfolio optimized purely for pride would hide misses and smooth trajectories. A monitoring dashboard optimized purely for data would surface everything with equal weight and no interpretation. The design resolves this tension by separating the narrative layer (which provides interpretation and emotional framing) from the data layer (which preserves integrity and verifiability). The narrative leads. The data supports. Neither hides the other.</p>
+      </div>
+
+      <div class="rationale-block">
+        <h4>Key Decisions</h4>
+        <p style="font-size:14px;"><strong>1. Signal as sentence, not score ring.</strong> The composite score (71/100) is present in the hero section but is not the primary signal. The primary signal is a generated sentence with an adjective and a causal explanation. This decision prioritizes meaning over measurement. A number without context is ambiguous — 71 could be excellent or disappointing depending on trajectory, level, and month. The sentence provides the trajectory (from 64) and the cause (batch validation breakthrough) in the same visual moment as the number. The score ring was rejected because it turns a nuanced month into a circular leaderboard metric that invites comparison and anxiety.</p>
+        <p style="font-size:14px;"><strong>2. Three-layer progressive disclosure.</strong> The page is structured in three reading depths: the signal (3 seconds), the story (60 seconds), and the evidence (on demand). This mirrors how real people read career documents — most readers will scan the signal, a smaller number will read the narratives, and an even smaller number (supervisors, HR) will drill into the evidence tables. Forcing all three layers into full view simultaneously creates cognitive overload. Hiding any layer removes transparency. Progressive disclosure respects both constraints.</p>
+        <p style="font-size:14px;margin-bottom:0;"><strong>3. Constraints section renamed and reordered.</strong> "What I Navigated" is not a cosmetic rename — it changes the author position from passive victim (things blocked me) to active agent (things I managed). Leading with resolved constraints reinforces this framing. The section is collapsed by default not because the data is shameful but because it is the most context-dependent content — a mentor reading this portfolio for the first time will want to understand the contribution and trajectory before understanding the operational obstacles. The constraints section rewards a second read.</p>
+      </div>
+
+      <div class="rationale-block">
+        <h4>Tradeoffs Made</h4>
+        <p style="font-size:14px;"><strong>Single audience vs. dual audience.</strong> The portfolio has two primary audiences with different information needs: the employee (wants story and pride) and the supervisor (wants numbers quickly). A strict narrative-first design serves the employee better but creates friction for the supervisor. The design resolves this by front-loading numbers inside narratives ("Hit 3 of 5 targets") rather than choosing one order for both. This is not a perfect solution — a future implementation might offer a "reviewer mode" that leads with the summary stats table — but it is the right tradeoff for a read-only career artifact whose primary audience is the employee.</p>
+        <p style="font-size:14px;margin-bottom:0;"><strong>Completeness vs. readability.</strong> Showing all 20 deliverables, all 7 IP commits, all 8 constraints, and all 5 KPIs simultaneously would make the page exhaustive and unreadable. The design shows the most significant items in each section and collapses the rest. This means a mentor reading the portfolio gets the headline items, not the full queue. The tradeoff accepts some information loss in the default view in exchange for a document that communicates coherently in 60 seconds.</p>
+      </div>
+
+      <div class="rationale-block">
+        <h4>Assumptions</h4>
+        <p style="font-size:14px;">I assumed the server-generated narrative is the correct level of sophistication — the mock data's narrative paragraphs are well-written and contextual, so the design treats them as first-class content rather than supporting footnotes. I assumed the employee is the primary reader and the supervisor is secondary — this is supported by the assignment's framing but would need validation in user research. I assumed the V3 threshold marker at 60 is consistent across the manufacturing career ladder — the data model supports per-axis per-level thresholds, and a more sophisticated implementation would pull exact values.</p>
+      </div>
+
+      <div class="rationale-block">
+        <h4>Future Improvements</h4>
+        <p style="font-size:14px;">With more time: (1) A "reviewer mode" toggle that presents the same data with numbers leading instead of narrative — solving the dual-audience problem cleanly. (2) Month-over-month trend sparklines alongside each capability bar, pulled from the career snapshot history — the design currently shows one month's scores but the data model supports multi-month history. (3) A shareable link flow that generates a public-readable version of the portfolio with organizational jargon stripped — serving the portability use case for employees who have left the organization. (4) Mobile layout — the current design is desktop-first and would need responsive recomposition for the phone reading context.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- PART 8: INTERVIEW PREP -->
+<div class="section" id="interview">
+  <div class="wrap">
+    <div class="section-label">Part 8</div>
+    <h2>Interview Preparation</h2>
+    <p>10 challenge questions a hiring manager would ask. Strong, opinionated answers.</p>
+
+    <div class="qa">
+      <div class="question">You chose narrative-first layout, but supervisors said in Experiment 2 they wanted numbers first. Why are you ignoring that feedback?</div>
+      <div class="answer">I'm not ignoring it — I'm resolving it differently. The feedback was that supervisors wanted numbers first, not that they wanted narrative removed. The design front-loads numbers inside the narrative ("Hit 3 of 5 targets" opens the KPI section). The supervisor gets the number in the first sentence. The employee gets the sentence as context. This serves both without flipping the order entirely. If user research with actual supervisors confirmed they need a data-dense view, the right next step is a "reviewer mode" toggle — not restructuring the primary artifact around the secondary audience.</div>
+
+      <div class="question">Why is the constraints section collapsed by default? You're burying important information.</div>
+      <div class="answer">It's not buried — the summary stats (8 logged, 5 resolved, 63% resolution rate) are always visible. That's the signal for the constraints section. The full list is collapsed because constraints are the most context-dependent content in the document: a first-time reader (mentor, future employer) needs to understand contribution and trajectory before they can make sense of specific operational obstacles. The collapse is a reading order decision, not a transparency decision. An experienced reviewer who reads this monthly will develop muscle memory to click into it. And if research shows that supervisors need it open by default, the default state is a parameter — the design architecture supports it.</div>
+
+      <div class="question">The assignment says "no LLM on the frontend." But your signal sentence sounds AI-generated. How is that compliant?</div>
+      <div class="answer">The signal sentence is generated server-side, not client-side. The assignment constraint is about no LLM calls from the frontend JavaScript — the narrative is generated when the monthly report is submitted and stored in the backend, then served as a string the frontend just renders. The design is fully compliant. The frontend receives `narrative: string | null` and renders it — it never calls a model. The sentence quality depends on the server-side generation logic (template-based or AI), which is outside this design's scope.</div>
+
+      <div class="question">You renamed "Constraints" to "What I Navigated." Isn't that just marketing language that hides the real data?</div>
+      <div class="answer">No — the data is identical. Every constraint is listed, typed, and status-coded. Nothing is removed. The rename changes the framing, not the content. "Constraints" is a database term that positions the employee as a passive victim of system failures. "What I Navigated" positions the same data as evidence of professional agency — the employee documented obstacles, resolved 63% of them, and is being transparent about what's open. The data integrity is preserved. The narrative context improves. I'd rather defend a rename that serves the employee's relationship to their own document than preserve jargon that no mentor or future employer would understand anyway.</div>
+
+      <div class="question">How does this design handle an employee who had a terrible month — missed KPIs, low composite score, many open constraints?</div>
+      <div class="answer">The same three-layer architecture works. The signal sentence is honest: "A difficult month — composite score dropped 8 points following a facility audit and two failed batches. Key areas to recover: batch success rate and deviation closure." The narrative doesn't hide the difficulty — the server-side generation logic produces honest language based on score direction and axis performance. The capability bars show below-threshold areas clearly. The constraint section leads with whatever was resolved (even partial resolution is evidence of agency). The trajectory section shows where the employee is relative to plan — if they're behind, it says so and states what closes the gap. The design doesn't require a good month to function. It's built for honest months.</div>
+
+      <div class="question">Six sections is still a lot. Why not merge Executive Summary into the Header?</div>
+      <div class="answer">That's what I did — the "Executive Summary" section in the data model maps to the Hero section in this design. The composite score, pace status, current level, and generated sentence all come from Section 1 of the backend response. The 6-section data model becomes 5 visible sections (Header + Hero count as one emotional unit) with contribution, capability, KPI impact, constraints, and career trajectory as the remaining five. The reduction is real — I just achieved it through layout architecture rather than data suppression.</div>
+
+      <div class="question">Your capability bars show a threshold marker labeled "V3 minimum." What if the employee isn't on the V3 ladder, or the threshold is different per axis?</div>
+      <div class="answer">Valid point — and the data model supports it. The `AxisGapItem` type has `required` (the actual threshold for the next level) and `cleared` (boolean) per axis. The implementation should pull the exact threshold for each axis from the employee's career ladder, not hardcode 60. The label should say "next level minimum" or the specific level name from `nextLevel.name`. The wireframe uses 60 as a representative value from Rajan's mock data. In production, each bar's threshold marker would be positioned at `axisGapItem.required / 100 * bar_width` and labeled with the level name. This is a data binding question, not a design flaw.</div>
+
+      <div class="question">Does this design work for a V5 employee? Or only for early-career V1/V2?</div>
+      <div class="answer">The information architecture works at any level because it's driven by the same 6 axes and the career ladder data. A V5 employee wouldn't have a "next level" node on the career runway — the trajectory section would show their position at the top of the ladder and likely shift focus to tenure and impact rather than level progression. The data model supports `nextLevel: null` in `CareerRunrateData`, which the design handles by hiding the gap driver bars and showing a different close sentence ("Maintaining V5 performance — 3rd consecutive month above threshold"). The card components and section structure remain identical.</div>
+
+      <div class="question">Why dark theme? HR and mentors will likely read this on a corporate laptop in a bright environment.</div>
+      <div class="answer">Fair challenge. The dark theme is an aesthetic and emotional choice, not a technical requirement — it communicates "this is a premium career artifact" rather than "this is an enterprise HR form." But the concern is valid for accessibility and brightness context. The correct production answer is a light mode option (toggle in the header or system-based). The design tokens are all CSS variables, so a light theme is a single stylesheet swap. For this submission, the dark theme was chosen to demonstrate design conviction and differentiate from the default dashboard aesthetic — which in most HRIS tools is white, blue, and forgettable.</div>
+
+      <div class="question">If you had to cut 40% of what you designed, what stays and what goes?</div>
+      <div class="answer">What stays: Identity bar, signal sentence + hero stats, contribution narrative + two data panels, capability bars with threshold markers, career trajectory runway and close sentence. These are the minimum viable career artifact — they answer "who am I, what did I do, how am I growing, where am I headed" in a single scroll. What goes: The full KPI table collapses to just a summary stat ("3 of 5 targets hit — details available"). The constraint section reduces to just the two summary numbers and one sentence. The "view all" disclosure for deliverables disappears. The gap driver bars in the trajectory section condense to one sentence. The document becomes leaner but keeps its arc — identity → signal → contribution story → growth signal → trajectory close. That arc is the design. The evidence layers are enhancements.</div>
+    </div>
+  </div>
+</div>
+
+
+<footer>
+  <div class="wrap" style="width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+    <div class="footer-note">DeepThought PM Internship Submission · Leadership Portfolio Redesign</div>
+    <div class="footer-uid">PDGMS-EMP-00512 · PF-2026-03-00512</div>
+  </div>
+</footer>
+
+</body>
+</html>
